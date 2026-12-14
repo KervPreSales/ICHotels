@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DEMO - Iconic Luxury Hotels booking journey (Kerv / Genesys Cloud)</title>
+<style>
+  :root{--ink:#1f2a24;--muted:#6b6f68;--cream:#f7f3ec;--line:#e2dccf;--accent:#2f4a3a;--gold:#a8874f}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--cream)}
+  .demo-banner{background:#7a1f1f;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px;position:sticky;top:0;z-index:5}
+  header{padding:28px 6vw 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+  header .brand{font-size:22px;letter-spacing:.18em;text-transform:uppercase}
+  header .brand small{display:block;font:12px system-ui,sans-serif;letter-spacing:.05em;text-transform:none;color:var(--muted)}
+  main{padding:24px 6vw 60px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px}
+  @media(max-width:900px){main{grid-template-columns:1fr}}
+  h1{font-weight:normal;font-size:34px;margin:0 0 4px}
+  .sub{color:var(--muted);font:15px system-ui,sans-serif;margin:0 0 20px}
+  .search{display:flex;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);padding:14px;margin-bottom:22px;font:14px system-ui,sans-serif}
+  .search label{display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+  .search select{font:15px system-ui,sans-serif;padding:6px 8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .room{background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:150px 1fr auto;gap:18px;padding:16px;margin-bottom:14px;align-items:center}
+  @media(max-width:640px){.room{grid-template-columns:1fr}}
+  .swatch{height:100px;background:linear-gradient(135deg,#c9b996,#7f8f6f)}
+  .room:nth-child(2) .swatch{background:linear-gradient(135deg,#b9c4b0,#4f6a58)}
+  .room:nth-child(3) .swatch{background:linear-gradient(135deg,#8c7a5b,#2f4a3a)}
+  .room h3{margin:0 0 4px;font-weight:normal;font-size:21px}
+  .room p{margin:0;color:var(--muted);font:14px/1.5 system-ui,sans-serif}
+  .price{text-align:right;font:14px system-ui,sans-serif;color:var(--muted)}
+  .price strong{display:block;font:22px Georgia,serif;color:var(--ink)}
+  .scarce{color:#8a3b12;font:600 12px system-ui,sans-serif;margin-top:4px}
+  button{font:600 14px system-ui,sans-serif;cursor:pointer;border:0;padding:10px 16px}
+  .btn{background:var(--accent);color:#fff}
+  .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent);margin-top:6px}
+  .perks{background:#fff;border:1px solid var(--line);padding:16px;font:14px/1.6 system-ui,sans-serif}
+  .perks h4{font:normal 18px Georgia,serif;margin:0 0 6px}
+  .perks ul{margin:0;padding-left:18px}
+  .ota{margin-top:16px;background:#fff;border:1px dashed var(--gold);padding:14px;font:14px system-ui,sans-serif}
+  .ota button{background:#fff;border:1px solid var(--muted);color:var(--ink);margin-top:6px}
+  .panel{margin-top:22px;background:#1f2a24;color:#e9e4d8;padding:14px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace}
+  .panel h5{margin:0 0 6px;font:600 13px system-ui,sans-serif;color:#fff}
+  .panel button{background:#e9e4d8;color:#1f2a24;margin:4px 4px 0 0;padding:6px 10px;font-size:12px}
+  #log{max-height:180px;overflow:auto;white-space:pre-wrap;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="demo-banner">DEMONSTRATION PAGE built by Kerv for a Genesys Cloud demo. Not the Iconic Luxury Hotels website. No bookings or payments are taken here.</div>
+
+<header>
+  <div class="brand">Iconic Luxury Hotels<small>Demo booking journey: Chewton Glen Hotel and Spa, New Forest</small></div>
+  <div style="font:14px system-ui,sans-serif;color:var(--muted)">Best rate guaranteed when you book direct</div>
+</header>
+
+<main>
+  <section>
+    <h1>Chewton Glen Hotel and Spa</h1>
+    <p class="sub">New Forest, Hampshire. Rates shown are demo values.</p>
+
+    <div class="search">
+      <label>Check-in
+        <select id="checkin">
+          <option>Friday 12 February 2027</option>
+          <option>Friday 19 February 2027</option>
+          <option>Friday 5 March 2027</option>
+        </select>
+      </label>
+      <label>Nights
+        <select id="nights"><option>1</option><option selected>2</option><option>3</option></select>
+      </label>
+      <label>Guests
+        <select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+      </label>
+    </div>
+
+    <div id="rooms">
+      <div class="room" data-room="Classic Room" data-rate="£495 a night">
+        <div class="swatch" aria-hidden="true"></div>
+        <div><h3>Classic Room</h3><p>Garden views, king-size bed, marble bathroom.</p></div>
+        <div class="price">from<strong>£495</strong>per night<br><button class="btn ghost view">View rates</button></div>
+      </div>
+      <div class="room" data-room="Garden Suite" data-rate="£795 a night">
+        <div class="swatch" aria-hidden="true"></div>
+        <div><h3>Garden Suite</h3><p>Separate sitting room and private terrace onto the gardens.</p></div>
+        <div class="price">from<strong>£795</strong>per night<br><button class="btn ghost view">View rates</button></div>
+      </div>
+      <div class="room" data-room="Treehouse Suite" data-rate="£1,150 a night">
+        <div class="swatch" aria-hidden="true"></div>
+        <div><h3>Treehouse Suite</h3><p>Suspended in the canopy, with a hot tub on the deck and a wood-burning stove.</p><div class="scarce" id="scarce">Only 2 left on Friday 12 February 2027</div></div>
+        <div class="price">from<strong>£1,150</strong>per night<br><button class="btn ghost view">View rates</button></div>
+      </div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="perks">
+      <h4>Book direct and enjoy</h4>
+      <ul>
+        <li>Our best rate, guaranteed</li>
+        <li>Breakfast included</li>
+        <li>£50 spa credit per stay</li>
+        <li>Late checkout until 1pm</li>
+      </ul>
+      <button class="btn" id="bookDirect" style="margin-top:12px;width:100%">Book direct</button>
+    </div>
+
+    <div class="ota">
+      Seen it elsewhere?<br>
+      <button id="compareOta">Compare on Booking.com</button>
+      <div style="color:var(--muted);font-size:12px;margin-top:6px">Demo button: it doesn't leave this page. It records an exit-intent event for Predictive Engagement.</div>
+    </div>
+
+    <div class="panel" id="presenterPanel" hidden>
+      <h5>Presenter controls (only shown with ?presenter in the URL)</h5>
+      <div>Rates views: <span id="views">0</span> | OTA compare: <span id="ota">No</span></div>
+      <button id="simulate">Simulate full journey</button>
+      <button id="openChat">Open Messenger manually</button>
+      <button id="resetJourney">Reset</button>
+      <div id="log"></div>
+    </div>
+  </aside>
+</main>
+
+<script>
+/* ===== 1. CONFIGURE: your Frankfurt Messenger deployment ===== */
+const GC_ENVIRONMENT  = 'prod-euc1';                 // Frankfurt
+const GC_DEPLOYMENT_ID = '9f2ac6cd-1c6c-4114-900d-8301b0a034b3'; // Frankfurt Messenger deployment
+
+/* ===== 2. Genesys Messenger snippet (Predictive Engagement uses the same deployment) ===== */
+(function (g, e, n, es, ys) {
+  g['_genesysJs'] = e;
+  g[e] = g[e] || function () { (g[e].q = g[e].q || []).push(arguments); };
+  g[e].t = 1 * new Date();
+  g[e].c = es;
+  ys = document.createElement('script'); ys.async = 1; ys.src = n; ys.charset = 'utf-8';
+  document.head.appendChild(ys);
+})(window, 'Genesys', 'https://apps.mypurecloud.de/genesys-bootstrap/genesys.min.js', {
+  environment: GC_ENVIRONMENT,
+  deploymentId: GC_DEPLOYMENT_ID
+});
+
+/* ===== 3. Journey state -> custom attributes the Architect flow passes to the AVA ===== */
+const state = { room: 'Treehouse Suite', rate: '£1,150 a night', views: 0, ota: false };
+const $ = id => document.getElementById(id);
+const log = msg => { const l = $('log'); l.textContent = new Date().toLocaleTimeString() + '  ' + msg + '\n' + l.textContent; };
+
+function journeyContext() {
+  let s = `Viewing Chewton Glen, ${state.room} rates, for ${$('checkin').value}, ${$('nights').value} nights, ${$('guests').value} guests.`;
+  if (state.views > 1) s += ` Viewed the rates page ${state.views} times`;
+  if (state.ota) s += (state.views > 1 ? ' and' : '') + ' clicked to compare prices on Booking.com';
+  return s.trim().replace(/([^.])$/, '$1.');
+}
+
+function pushAttributes() {
+  const attrs = {
+    journey_context: journeyContext(),
+    viewed_property: 'Chewton Glen',
+    viewed_room: state.room,
+    check_in: $('checkin').value,
+    nights: $('nights').value,
+    guests: $('guests').value,
+    rates_views: String(state.views),
+    ota_compare: state.ota ? 'Yes' : 'No'
+  };
+  Genesys('command', 'Database.set', { messaging: { customAttributes: attrs } });
+  log('Database.set journey_context = ' + attrs.journey_context);
+}
+
+function record(eventName, extra) {
+  const customAttributes = Object.assign({ property: 'Chewton Glen', room: state.room, checkIn: $('checkin').value }, extra || {});
+  Genesys('command', 'Journey.record', { eventName, customAttributes });
+  log('Journey.record ' + eventName);
+}
+
+function updateScarcity() {
+  $('scarce').style.display = $('checkin').value === 'Friday 12 February 2027' ? 'block' : 'none';
+}
+
+/* ===== 4. Page behaviour ===== */
+Genesys('command', 'Journey.pageview', { pageTitle: 'Chewton Glen rooms and rates', pageLocation: location.href });
+
+document.querySelectorAll('.view').forEach(btn => btn.addEventListener('click', e => {
+  const room = e.target.closest('.room');
+  state.room = room.dataset.room; state.rate = room.dataset.rate; state.views++;
+  $('views').textContent = state.views;
+  record('rates_viewed', { viewCount: state.views });
+  pushAttributes();
+}));
+
+$('compareOta').addEventListener('click', () => {
+  state.ota = true; $('ota').textContent = 'Yes';
+  record('ota_compare_clicked');
+  pushAttributes();
+});
+
+$('bookDirect').addEventListener('click', () => {
+  record('book_direct_clicked');
+  pushAttributes();
+  Genesys('command', 'Messenger.open');
+});
+
+['checkin', 'nights', 'guests'].forEach(id => $(id).addEventListener('change', () => { updateScarcity(); pushAttributes(); }));
+
+$('simulate').addEventListener('click', () => {
+  $('checkin').value = 'Friday 12 February 2027'; $('nights').value = '2'; $('guests').value = '2';
+  state.room = 'Treehouse Suite'; state.rate = '£1,150 a night'; state.views = 3; state.ota = true;
+  $('views').textContent = 3; $('ota').textContent = 'Yes'; updateScarcity();
+  record('rates_viewed', { viewCount: 3 }); record('ota_compare_clicked'); pushAttributes();
+});
+
+$('openChat').addEventListener('click', () => { pushAttributes(); Genesys('command', 'Messenger.open'); });
+
+$('resetJourney').addEventListener('click', () => {
+  state.views = 0; state.ota = false; $('views').textContent = 0; $('ota').textContent = 'No'; $('log').textContent = '';
+  pushAttributes();
+});
+
+if (new URLSearchParams(location.search).has('presenter')) $('presenterPanel').hidden = false;
+updateScarcity();
+Genesys('subscribe', 'Messenger.ready', () => { pushAttributes(); log('Messenger ready'); });
+</script>
+</body>
+</html>
